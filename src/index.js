@@ -4,6 +4,7 @@ import { toNodeHandler } from 'better-auth/node';
 import { connectDB } from './config/db.js';
 import { auth } from './config/auth.js';
 import products from './modules/product/product.routes.js';
+import { sellerProducts, adminProducts } from './modules/product/upload.routes.js';
 import sellers from './modules/seller/seller.routes.js';
 
 await connectDB();
@@ -13,6 +14,8 @@ app.all('/api/auth/*splat', toNodeHandler(auth)); // must come before express.js
 app.use(express.json());
 app.get('/', (req, res) => res.send('PixelMart API running'));
 app.use('/api/products', products);
+app.use('/api/seller/products', sellerProducts);
+app.use('/api/admin/products', adminProducts);
 app.use('/api/seller-applications', sellers);
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 app.use((error, req, res, next) => {
