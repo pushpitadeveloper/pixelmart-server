@@ -6,12 +6,15 @@ import { auth } from './config/auth.js';
 import products from './modules/product/product.routes.js';
 import { sellerProducts, adminProducts } from './modules/product/upload.routes.js';
 import sellers from './modules/seller/seller.routes.js';
+import payments from './modules/payment/payment.routes.js';
 
 await connectDB();
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.all('/api/auth/*splat', toNodeHandler(auth)); // must come before express.json()
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use('/api/payments', payments);
 app.get('/', (req, res) => res.send('PixelMart API running'));
 app.use('/api/products', products);
 app.use('/api/seller/products', sellerProducts);
