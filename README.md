@@ -17,3 +17,6 @@ Missing or expired sessions get 401; blocked users and wrong roles get 403.
 
 ## Run
 Copy `.env.example` to `.env`, then `npm install && npm run dev`.
+
+## Payment
+SSLCommerz sandbox payments are validated on the server before an order is marked paid.
