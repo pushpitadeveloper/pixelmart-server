@@ -1,3 +1,4 @@
+import manage from './modules/admin/admin.routes.js';
 import express from 'express';
 import cors from 'cors';
 import { toNodeHandler } from 'better-auth/node';
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use('/api/payments', payments);
 app.use('/api/ai', ai);
 app.use('/api/stats', stats);
+app.use('/api/admin', manage);
 app.use('/api/reviews', reviews);
 app.get('/', (req, res) => res.send('PixelMart API running'));
 app.use('/api/products', products);
