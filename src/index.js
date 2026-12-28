@@ -8,6 +8,7 @@ import { sellerProducts, adminProducts } from './modules/product/upload.routes.j
 import sellers from './modules/seller/seller.routes.js';
 import payments from './modules/payment/payment.routes.js';
 import ai from './modules/ai/ai.routes.js';
+import stats from './modules/stats/stats.routes.js';
 
 await connectDB();
 const app = express();
@@ -17,6 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use('/api/payments', payments);
 app.use('/api/ai', ai);
+app.use('/api/stats', stats);
 app.get('/', (req, res) => res.send('PixelMart API running'));
 app.use('/api/products', products);
 app.use('/api/seller/products', sellerProducts);
