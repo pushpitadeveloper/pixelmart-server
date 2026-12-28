@@ -1,3 +1,4 @@
+import { v2 as cloudinary } from 'cloudinary';
 import { Router } from 'express';
 import { ObjectId } from 'mongodb';
 import { db } from '../../config/db.js';
@@ -105,4 +106,22 @@ router.get('/my-orders', verifyToken, verifyBuyer, async (req, res) => {
   res.json(await orders.find({ buyerId: req.user.id }).sort({ createdAt: -1 }).toArray());
 });
 
+router.get('/download/:orderId', verifyToken, verifyBuyer, async (req, res) => {
+  const { orderId } = req.params;
+  const order = ObjectId.isValid(orderId) && await orders.findOne(
+    { _id: new ObjectId(orderId), buyerId: req.user.id, status: 'paid' });
+  if (!order) return res.status(404).json({ message: 'Purchase not found' });
+
+  const product = await db.collection('products')
+    .findOne({ _id: new ObjectId(order.items[0].productId) });
+  if (!product) return res.status(404).json({ message: 'File is no longer available' });
+
+  const url = cloudinary.utils.private_download_url(product.storageKey, '', {
+    resource_type: 'raw',
+    type: 'authenticated',
+    attachment: true,
+    expires_at: Math.floor(Date.now() / 1000) + 300,
+  });
+  res.json({ url });
+});
 export default router;
