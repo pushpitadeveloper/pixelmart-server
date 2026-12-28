@@ -20,16 +20,20 @@ Request: ${JSON.stringify(query)}
 Catalog: ${JSON.stringify(catalog)}`;
 
   try {
-    const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' },
-        }),
-        signal: AbortSignal.timeout(25000),
-      });
+        let response;
+    for (const model of ['gemini-flash-latest', 'gemini-flash-lite-latest']) {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' },
+          }),
+          signal: AbortSignal.timeout(20000),
+        });
+      if (response.ok) break;
+    }
     if (!response.ok) throw new Error(`Gemini error ${response.status}`);
     const data = await response.json();
     const picks = JSON.parse(data.candidates[0].content.parts.map((p) => p.text ?? '').join(''));
