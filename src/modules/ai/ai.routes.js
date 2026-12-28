@@ -21,7 +21,7 @@ Catalog: ${JSON.stringify(catalog)}`;
 
   try {
         let response;
-    for (const model of ['gemini-flash-latest', 'gemini-flash-lite-latest']) {
+    for (const model of ['gemini-flash-lite-latest', 'gemini-flash-lite-latest']) {
       response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST',
