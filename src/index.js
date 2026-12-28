@@ -9,6 +9,7 @@ import sellers from './modules/seller/seller.routes.js';
 import payments from './modules/payment/payment.routes.js';
 import ai from './modules/ai/ai.routes.js';
 import stats from './modules/stats/stats.routes.js';
+import reviews from './modules/review/review.routes.js';
 
 await connectDB();
 const app = express();
@@ -19,6 +20,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use('/api/payments', payments);
 app.use('/api/ai', ai);
 app.use('/api/stats', stats);
+app.use('/api/reviews', reviews);
 app.get('/', (req, res) => res.send('PixelMart API running'));
 app.use('/api/products', products);
 app.use('/api/seller/products', sellerProducts);
