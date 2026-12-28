@@ -1,3 +1,4 @@
+import panel from './modules/seller/panel.routes.js';
 import manage from './modules/admin/admin.routes.js';
 import express from 'express';
 import cors from 'cors';
@@ -21,6 +22,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use('/api/payments', payments);
 app.use('/api/ai', ai);
 app.use('/api/stats', stats);
+app.use('/api/seller-panel', panel);
 app.use('/api/admin', manage);
 app.use('/api/reviews', reviews);
 app.get('/', (req, res) => res.send('PixelMart API running'));
